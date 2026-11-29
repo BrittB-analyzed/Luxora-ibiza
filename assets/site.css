@@ -1,5 +1,10 @@
 html{scroll-behavior:smooth}
 nav a:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #C9A86B;outline-offset:3px}
 [hidden]{display:none !important}
+.lx-dd{position:relative;display:inline-flex}
+.lx-dd-menu{display:none;position:absolute;top:100%;left:-16px;z-index:30;min-width:220px;padding:10px 0;background:#2E3025;border:1px solid rgba(237,232,220,.18);box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.lx-dd:hover .lx-dd-menu,.lx-dd:focus-within .lx-dd-menu{display:block}
+.lx-dd-menu a{display:block;padding:10px 18px;color:#EDE8DC;text-decoration:none;font-size:14px;letter-spacing:.04em;white-space:nowrap}
+.lx-dd-menu a:hover{background:rgba(201,168,107,.14);color:#F3DDB0}
 [data-plan]{position:fixed;inset:0;z-index:50}
 @media (max-width:720px){nav{padding:16px 20px !important}nav a{font-size:12px !important}}
