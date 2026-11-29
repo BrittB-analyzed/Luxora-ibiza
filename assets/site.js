@@ -1,5 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
   var MSG = document.documentElement.lang === 'en' ? 'Sending failed. Please call or WhatsApp us: +34 638 01 61 04' : 'Versturen lukte niet. Bel of app ons: +34 638 01 61 04';
+  // headervideo: start ook als de browser autoplay eerst tegenhoudt
+  document.querySelectorAll('video[autoplay]').forEach(function (v) {
+    v.muted = true; v.playsInline = true;
+    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    go(); v.addEventListener('canplay', go, { once: true });
+    ['touchstart', 'scroll', 'click'].forEach(function (ev) { window.addEventListener(ev, go, { once: true, passive: true }); });
+  });
   // zonder/met licht
   document.querySelectorAll('[data-slider]').forEach(function (r) {
     var box = r.parentElement, img = box.querySelector('[data-slider-img]'), line = box.querySelector('[data-slider-line]');
