@@ -2,7 +2,7 @@
 // Verstuurt formulieren van luxora-ibiza.com naar Wouter, met foto's/plattegrond als bijlage.
 header('Content-Type: application/json; charset=utf-8');
 $AAN = 'wouter@luxora-ibiza.com';
-$VAN = 'website@luxora-ibiza.com';   // maak dit adres aan in Hostinger (of gebruik een bestaand adres)
+$VAN = 'wouter@luxora-ibiza.com';
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { echo json_encode(['ok' => false]); exit; }
 if (!empty($_POST['website'])) { echo json_encode(['ok' => true]); exit; } // spam-val
 $v = function ($k) { return trim(strip_tags($_POST[$k] ?? '')); };
