@@ -1,5 +1,18 @@
 document.addEventListener('DOMContentLoaded', function () {
   var MSG = document.documentElement.lang === 'en' ? 'Sending failed. Please call or WhatsApp us: +34 638 01 61 04' : 'Versturen lukte niet. Bel of app ons: +34 638 01 61 04';
+  // cookiebanner (Consent Mode v2)
+  var cb = document.getElementById('lx-cookie'), stored = null;
+  try { stored = localStorage.getItem('lx_consent'); } catch (e) {}
+  if (cb && !stored) cb.hidden = false;
+  function setConsent(v) {
+    try { localStorage.setItem('lx_consent', v); } catch (e) {}
+    var g = v === 'granted' ? 'granted' : 'denied';
+    if (typeof gtag === 'function') gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
+    window.dataLayer.push({ event: 'consent_update', consent: v });
+    if (cb) cb.hidden = true;
+  }
+  document.querySelectorAll('[data-consent]').forEach(function (b) { b.addEventListener('click', function () { setConsent(b.getAttribute('data-consent')); }); });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (cb) cb.hidden = false; }); });
   // headervideo: start ook als de browser autoplay eerst tegenhoudt
   document.querySelectorAll('video[autoplay]').forEach(function (v) {
     v.muted = true; v.playsInline = true;
@@ -35,7 +48,11 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       var btn = f.querySelector('[type=submit]'); if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
       fetch(f.action, { method: 'POST', body: new FormData(f) }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d.ok) { var wrap = f.closest('[data-form-wrap]'); wrap.hidden = true; wrap.parentElement.querySelector('[data-sent]').hidden = false; }
+        if (d.ok) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'form_submit_success', form_page: f.getAttribute('data-page') || location.pathname });
+          location.href = document.documentElement.lang === 'en' ? '/thank-you/' : '/nl/bedankt/';
+        }
         else { alert(MSG); if (btn) { btn.disabled = false; btn.style.opacity = ''; } }
       }).catch(function () { alert(MSG); if (btn) { btn.disabled = false; btn.style.opacity = ''; } });
     });
