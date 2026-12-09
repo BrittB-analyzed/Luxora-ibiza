@@ -10,7 +10,7 @@ $naam = $v('naam'); $mail = filter_var($v('mail'), FILTER_VALIDATE_EMAIL); $tel 
 if (!$naam || !$mail || !$tel) { echo json_encode(['ok' => false, 'error' => 'Vul je naam, e-mailadres en telefoonnummer in.']); exit; }
 $regels = [
   'Naam' => $naam, 'E-mail' => $mail, 'Telefoon' => $tel, 'Particulier/bedrijf' => $v('type'),
-  'Oppervlakte (m²)' => $v('m2'), 'Berekening' => $v('berekening'), 'Vraag of opmerking' => $v('vraag'),
+  'Oppervlakte (m²)' => $v('m2'), 'Gewenste hoeveelheid licht' => $v('niveau'), 'Visuele lichtimpressie gewenst' => $v('impressie'), 'Vraag of opmerking' => $v('vraag'),
   'Pagina' => $v('pagina') ?: ($_SERVER['HTTP_REFERER'] ?? ''),
 ];
 $tekst = "Nieuwe aanvraag via luxora-ibiza.com\n\n";

@@ -3,6 +3,11 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://luxora-ibiza.com%{REQUEST_URI} [L,R=301]
+# Oude adressen (dec 2026)
+Redirect 301 /pool-lighting/ /lighting-around-the-pool/
+Redirect 301 /line-lighting/ /led-strips/
+Redirect 301 /nl/zwembadverlichting/ /nl/rond-zwembad/
+Redirect 301 /nl/lijnverlichting/ /nl/ledstrips/
 ErrorDocument 404 /index.html
 <IfModule mod_expires.c>
 ExpiresActive On

@@ -25,23 +25,32 @@ document.addEventListener('DOMContentLoaded', function () {
     var box = r.parentElement, img = box.querySelector('[data-slider-img]'), line = box.querySelector('[data-slider-line]');
     r.addEventListener('input', function () { var v = r.value; if (img) img.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; if (line) line.style.left = v + '%'; });
   });
-  // calculator
-  var s = { pad: 20, boom: 4, gevel: 15, zwembad: 1 };
-  function res() { var n = Math.ceil(s.pad / 2.5) + s.boom * 2 + Math.ceil(s.gevel / 3) + s.zwembad * 3; return n === 0 ? '0' : n + '–' + Math.ceil(n * 1.2); }
-  function upd() {
-    Object.keys(s).forEach(function (k) { document.querySelectorAll('[data-val="' + k + '"]').forEach(function (o) { o.textContent = s[k]; }); });
-    var r = res(); document.querySelectorAll('[data-result]').forEach(function (e) { e.textContent = r; });
-    document.querySelectorAll('input[name="berekening"]').forEach(function (i) { i.value = r + ' (pad/path ' + s.pad + ' m, bomen/trees ' + s.boom + ', gevel/facade ' + s.gevel + ' m, zwembad/pool ' + s.zwembad + ')'; });
-  }
-  document.querySelectorAll('[data-step]').forEach(function (b) {
-    b.addEventListener('click', function () { var k = b.getAttribute('data-step'); s[k] = Math.max(0, s[k] + Number(b.getAttribute('data-d'))); upd(); });
-  });
-  if (document.querySelector('[data-result]')) upd();
   // voorbeeld-lichtplan
   var plan = document.querySelector('[data-plan]');
   document.querySelectorAll('[data-open-plan]').forEach(function (b) { b.addEventListener('click', function () { plan.hidden = false; document.body.style.overflow = 'hidden'; }); });
   document.querySelectorAll('[data-close-plan]').forEach(function (b) { b.addEventListener('click', function () { plan.hidden = true; document.body.style.overflow = ''; }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && plan && !plan.hidden) { plan.hidden = true; document.body.style.overflow = ''; } });
+  // lichtplan vergroten
+  var EN = document.documentElement.lang === 'en';
+  var zb = null;
+  function closeZoom() { if (zb) { zb.remove(); zb = null; if (!plan || plan.hidden) document.body.style.overflow = ''; } }
+  document.querySelectorAll('img[data-zoom]').forEach(function (img) {
+    img.style.cursor = 'zoom-in'; img.tabIndex = 0; img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', img.alt + (EN ? ': click to enlarge' : ': klik om te vergroten'));
+    function open() {
+      closeZoom();
+      zb = document.createElement('div'); zb.className = 'lx-zoom';
+      zb.setAttribute('role', 'dialog'); zb.setAttribute('aria-modal', 'true'); zb.setAttribute('aria-label', img.alt);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lx-zoom-close'; btn.textContent = EN ? 'CLOSE ✕' : 'SLUITEN ✕';
+      var big = document.createElement('img'); big.src = img.currentSrc || img.src; big.alt = img.alt;
+      btn.addEventListener('click', closeZoom); big.addEventListener('click', closeZoom);
+      zb.appendChild(btn); zb.appendChild(big); document.body.appendChild(zb);
+      document.body.style.overflow = 'hidden'; btn.focus();
+    }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zb) { e.stopImmediatePropagation(); closeZoom(); } }, true);
   // formulieren
   document.querySelectorAll('form[data-ajax]').forEach(function (f) {
     f.addEventListener('submit', function (e) {

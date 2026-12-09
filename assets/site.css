@@ -8,3 +8,13 @@ nav a:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #C9A8
 .lx-dd-menu a:hover{background:rgba(201,168,107,.14);color:#F3DDB0}
 [data-plan]{position:fixed;inset:0;z-index:50}
 @media (max-width:720px){nav{padding:16px 20px !important}nav a{font-size:12px !important}}
+.lx-level{transition:border-color 200ms,box-shadow 200ms}
+.lx-level:hover{border-color:#A88B5A !important}
+.lx-level:has(input:checked){border-color:#A88B5A !important;box-shadow:0 0 0 1px #A88B5A}
+.lx-level:focus-within{outline:2px solid #C9A86B;outline-offset:2px}
+.lx-zoom{position:fixed;inset:0;z-index:80;background:rgba(20,17,14,.97);overflow:auto}
+.lx-zoom img{display:block;width:200%;max-width:2400px;min-width:100%;height:auto;margin:0 auto;cursor:zoom-out}
+.lx-zoom-close{position:fixed;top:16px;right:16px;z-index:2;min-height:44px;padding:0 20px;border:1px solid rgba(237,232,220,.45);background:#2E3025;color:#EDE8DC;font:500 12px Jost,sans-serif;letter-spacing:.18em;cursor:pointer}
+@media (max-width:720px){.lx-card{padding:32px 20px !important}}
+.lx-diagram{overflow-x:auto}
+@media (max-width:720px){.lx-diagram svg{min-width:760px}}
