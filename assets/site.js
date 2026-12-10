@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
-  var MSG = document.documentElement.lang === 'en' ? 'Sending failed. Please call or WhatsApp us: +34 638 01 61 04' : 'Versturen lukte niet. Bel of app ons: +34 638 01 61 04';
+  var LANG = document.documentElement.lang;
+  var MSG = LANG === 'en' ? 'Sending failed. Please call or WhatsApp us: +34 638 01 61 04' : LANG === 'es' ? 'No se ha podido enviar. Llámanos o envía un WhatsApp: +34 638 01 61 04' : 'Versturen lukte niet. Bel of app ons: +34 638 01 61 04';
   // cookiebanner (Consent Mode v2)
   var cb = document.getElementById('lx-cookie'), stored = null;
   try { stored = localStorage.getItem('lx_consent'); } catch (e) {}
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-close-plan]').forEach(function (b) { b.addEventListener('click', function () { plan.hidden = true; document.body.style.overflow = ''; }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && plan && !plan.hidden) { plan.hidden = true; document.body.style.overflow = ''; } });
   // lichtplan vergroten
-  var EN = document.documentElement.lang === 'en';
+  var EN = document.documentElement.lang !== 'nl';
   var zb = null;
   function closeZoom() { if (zb) { zb.remove(); zb = null; if (!plan || plan.hidden) document.body.style.overflow = ''; } }
   document.querySelectorAll('img[data-zoom]').forEach(function (img) {
@@ -60,7 +61,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (d.ok) {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'form_submit_success', form_page: f.getAttribute('data-page') || location.pathname });
-          location.href = document.documentElement.lang === 'en' ? '/thank-you/' : '/nl/bedankt/';
+          if (LANG === 'es') { var w = f.closest('[data-form-wrap]'), ok = w && w.parentElement.querySelector('[data-sent]'); if (w && ok) { w.hidden = true; ok.hidden = false; return; } }
+          location.href = LANG === 'nl' ? '/nl/bedankt/' : '/thank-you/';
         }
         else { alert(MSG); if (btn) { btn.disabled = false; btn.style.opacity = ''; } }
       }).catch(function () { alert(MSG); if (btn) { btn.disabled = false; btn.style.opacity = ''; } });
